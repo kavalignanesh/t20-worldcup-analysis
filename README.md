@@ -1,31 +1,30 @@
-# T20 World Cup Data Analysis 🏏
+# T20 World Cup Sample Analysis
 
-This project analyzes T20 World Cup player and team performance using Python.
+A small Python project that demonstrates player and team summaries from `t20_dataset.csv`. The included CSV has 11 sample rows, so its charts are an example of the workflow rather than a complete tournament analysis.
 
-## 🚀 Features
-- Top run scorers analysis
-- Strike rate calculation and distribution
-- Top wicket takers
-- Team performance comparison
+## Run in a Python terminal
 
-## 🛠️ Technologies Used
-- Python
-- Pandas
-- Matplotlib
-- Seaborn
+Python 3.10 or newer is recommended.
 
-## 📊 Insights
-- Identified top-performing batsmen
-- Compared strike rates across players
-- Analyzed bowling performance
-- Evaluated team contributions
+```powershell
+python -m pip install -r requirements.txt
+python analyze.py
+```
 
-## ▶️ How to Run
-1. Open the notebook in Google Colab
-2. Upload the dataset (t20_dataset.csv)
-3. Run all cells
+The command reads the included CSV and writes player run totals, wicket totals, team run totals, and charts to `reports/`.
 
-## 📌 Future Improvements
-- Use real-world dataset (Kaggle)
-- Build dashboard using Power BI
-- Add more advanced metrics
+Choose another input file or output folder:
+
+```powershell
+python analyze.py --input path\to\matches.csv --output reports\custom
+```
+
+The CSV needs these columns: `player`, `team`, `runs`, `balls`, and `wickets`. Strike rate is calculated as `runs / balls × 100`; rows with zero balls are rejected.
+
+## Run tests
+
+```powershell
+python -m unittest discover -s tests -v
+```
+
+The original `t20_analysis.ipynb` is also available for exploring the same sample in Google Colab.
