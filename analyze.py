@@ -6,6 +6,7 @@ import argparse
 from pathlib import Path
 
 import matplotlib.pyplot as plt
+import numpy as np
 import pandas as pd
 
 
@@ -24,8 +25,11 @@ def analyze(frame: pd.DataFrame) -> tuple[pd.DataFrame, dict[str, pd.Series]]:
     result = frame.copy()
     for column in ("runs", "balls", "wickets"):
         result[column] = pd.to_numeric(result[column], errors="coerce")
-    if result[["runs", "balls", "wickets"]].isna().any().any():
-        raise ValueError("Runs, balls, and wickets must contain numeric values.")
+    numeric = result[["runs", "balls", "wickets"]]
+    if numeric.isna().any().any() or not np.isfinite(numeric.to_numpy(dtype=float)).all():
+        raise ValueError("Runs, balls, and wickets must contain finite numeric values.")
+    if (numeric < 0).any().any():
+        raise ValueError("Runs, balls, and wickets cannot be negative.")
     if (result["balls"] <= 0).any():
         raise ValueError("Every row must have more than zero balls for strike rate.")
     result["strike_rate"] = result["runs"] / result["balls"] * 100
