@@ -26,6 +26,15 @@ class AnalyzeTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Missing required columns"):
             analyze(self.frame.drop(columns=["balls"]))
 
+    def test_rejects_non_finite_and_negative_statistics(self):
+        for column, value in (("runs", float("inf")), ("wickets", -1), ("balls", float("nan"))):
+            with self.subTest(column=column, value=value):
+                frame = self.frame.copy()
+                frame[column] = frame[column].astype(float)
+                frame.loc[0, column] = value
+                with self.assertRaises(ValueError):
+                    analyze(frame)
+
     def test_rejects_zero_balls(self):
         self.frame.loc[0, "balls"] = 0
         with self.assertRaisesRegex(ValueError, "more than zero balls"):
