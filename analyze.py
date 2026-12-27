@@ -23,6 +23,10 @@ def analyze(frame: pd.DataFrame) -> tuple[pd.DataFrame, dict[str, pd.Series]]:
         raise ValueError("The input dataset is empty.")
 
     result = frame.copy()
+    for column in ("player", "team"):
+        result[column] = result[column].astype("string").str.strip()
+        if result[column].isna().any() or result[column].eq("").any():
+            raise ValueError(f"{column.title()} names must not be blank.")
     for column in ("runs", "balls", "wickets"):
         result[column] = pd.to_numeric(result[column], errors="coerce")
     numeric = result[["runs", "balls", "wickets"]]
