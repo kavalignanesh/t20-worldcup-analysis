@@ -32,6 +32,8 @@ def analyze(frame: pd.DataFrame) -> tuple[pd.DataFrame, dict[str, pd.Series]]:
     numeric = result[["runs", "balls", "wickets"]]
     if numeric.isna().any().any() or not np.isfinite(numeric.to_numpy(dtype=float)).all():
         raise ValueError("Runs, balls, and wickets must contain finite numeric values.")
+    if (numeric % 1 != 0).any().any():
+        raise ValueError("Runs, balls, and wickets must be whole numbers.")
     if (numeric < 0).any().any():
         raise ValueError("Runs, balls, and wickets cannot be negative.")
     if (result["balls"] <= 0).any():
